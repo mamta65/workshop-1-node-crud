@@ -3,9 +3,14 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const Professional = require("./models/professional");
+const authController = require("./controller/authController");
 
 const app = express();
 app.use(express.json());
+
+app.post("/api/register", authController.register);
+app.post("/api/login", authController.login);
+
 
 const dns = require("dns");
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
@@ -14,6 +19,7 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("Connected to MongoDB"))
   .catch((error) => console.error("MongoDB connection error:", error));
+console.log(process.env.JWT_SECRET)
 
 app.get("/api/professionals", async (req, res) => {
   try {
@@ -102,7 +108,7 @@ app.delete("/api/professionals/:id", async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 1234;
 app.listen(PORT, () => {
   console.log(`Server live on port ${PORT}`);
 });
