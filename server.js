@@ -112,3 +112,28 @@ const PORT = process.env.PORT || 1234;
 app.listen(PORT, () => {
   console.log(`Server live on port ${PORT}`);
 });
+app.put("/api/professionals/:id", (req, res) => {
+  const id = req.params.id;
+  const idInNumber = parseInt(id);
+
+  const foundProfessional = professionals.find(
+    (professional) => professional.id === idInNumber,
+  );
+
+  if (foundProfessional === undefined) {
+    return res.status(404).json({ message: "Professional not found" });
+  }
+
+  const name = req.body.name;
+  const category = req.body.category;
+
+  if (name !== undefined) {
+    foundProfessional.name = name;
+  }
+
+  if (category !== undefined) {
+    foundProfessional.category = category;
+  }
+
+  res.status(200).json(foundProfessional);
+});
